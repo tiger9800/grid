@@ -12,10 +12,10 @@ function createGrid(num_rows, num_columns) {
             cell.addEventListener("mouseover", () => {
                 const randomColor = Math.floor(Math.random() * 16777215).toString(16);
                 cell.style.backgroundColor = `#${randomColor.padStart(6, '0')}`;
-            });
-
-            cell.addEventListener("mouseout", () => {
-                cell.style.backgroundColor = "white";
+                
+                const current = parseFloat(getComputedStyle(cell).opacity); // "0.1" -> 0.1
+                const next = Math.min(1, current * 1.1);                   // or current + 0.1
+                cell.style.opacity = next;
             });
 
             row.appendChild(cell);
@@ -33,4 +33,3 @@ function changeGridSizePopup() {
 }
 
 createGrid(16, 16);
-changeGridSizePopup();
